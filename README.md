@@ -2,10 +2,6 @@
 
 Pipeline ETL pour l'analyse des prix immobiliers parisiens (2020-2023) et leurs corrélations avec les indicateurs socio-économiques.
 
-## 📹 Vidéo de présentation
-
-[![YouTube](https://img.shields.io/badge/YouTube-Démonstration-red?logo=youtube)](https://youtu.be/1vCHWzVs0fc)
-
 ## 🎯 Problématique
 
 > Dans quelle mesure les indicateurs socio-économiques des quartiers parisiens (revenu médian, taux de pauvreté, niveau de diplôme) déterminent-ils les prix de l'immobilier entre 2020 et 2023 ?
