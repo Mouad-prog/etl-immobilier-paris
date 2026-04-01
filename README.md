@@ -74,10 +74,24 @@ etl-immobilier-paris/
 │   └── analyse_kpis.sql    # KPIs et vues analytiques
 ├── dags/
 │   └── etl_immobilier_paris.py  # DAG Airflow
-└── config/
-    ├── alertes_config.json
-    └── schema_power_bi.json
+├── config/
+│   ├── alertes_config.json
+│   └── schema_power_bi.json
+└── data/raw/               # À télécharger (voir ci-dessous)
 ```
+
+## 📥 Données sources
+
+Les fichiers de données ne sont pas inclus dans ce repo. Téléchargez-les depuis les sources officielles :
+
+| Fichier | Source | Lien |
+|---------|--------|------|
+| `dvf_paris_2020_2023.csv` | DVF (data.gouv.fr) | [Télécharger](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres/) |
+| `filosofi_iris_paris_2017_2021.csv` | INSEE Filosofi | [Télécharger](https://www.insee.fr/fr/statistiques/6036907) |
+| `recensement_iris_paris_2014_2020.csv` | INSEE Recensement | [Télécharger](https://www.insee.fr/fr/statistiques/6544333) |
+| `quartiers_administratifs_paris.csv` | Open Data Paris | [Télécharger](https://opendata.paris.fr/explore/dataset/quartier_paris/) |
+
+Placez les fichiers dans `data/raw/` avant d'exécuter le pipeline.
 
 ## 📈 Schéma en étoile
 
