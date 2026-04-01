@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "model_name": "Immobilier_Parisien_2020_2023",
+  "auteur": "EL ASRI MOUAD — DATA INE2",
+  "source": "PostgreSQL 15 — sid_immobilier",
+  "tables": [
+    {
+      "name": "arrondissement",
+      "type": "dimension",
+      "source": "public.arrondissement",
+      "estimated_rows": 20,
+      "columns": [
+        {"name": "id_arrondissement", "type": "integer", "role": "primary_key"},
+        {"name": "arrondissement", "type": "integer", "description": "Numéro arrondissement (1–20)"},
+        {"name": "nom_arrondissement", "type": "varchar", "description": "Ex: 6e arrondissement"}
+      ]
+    },
+    {
+      "name": "quartier",
+      "type": "dimension",
+      "source": "public.quartier",
+      "estimated_rows": 80,
+      "columns": [
+        {"name": "id_quartier", "type": "integer", "role": "primary_key"},
+        {"name": "code_quartier", "type": "integer", "description": "Code 1–80"},
+        {"name": "nom_quartier", "type": "varchar", "description": "Nom officiel du quartier"},
+        {"name": "id_arrondissement", "type": "integer", "role": "foreign_key", "references": "arrondissement.id_arrondissement"},
+        {"name": "revenu_median", "type": "numeric", "unit": "€/an", "description": "Revenu médian des ménages (Filosofi)"},
+        {"name": "taux_pauvrete", "type": "numeric", "unit": "%", "description": "Part des ménages sous le seuil de pauvreté"},
+        {"name": "taux_chomage", "type": "numeric", "unit": "%", "description": "Taux de chômage local"},
+        {"name": "part_diplomes_sup", "type": "numeric", "unit": "%", "description": "Part des diplômés Bac+2 et plus (Recensement)"},
+        {"name": "densite_population", "type": "numeric", "unit": "hab/km²"},
+        {"name": "surface_km2", "type": "numeric", "unit": "km²"}
+      ]
+    },
+    {
+      "name": "trimestre",
+      "type": "dimension",
+      "source": "public.trimestre",
+      "estimated_rows": 16,
+      "columns": [
+        {"name": "id_trimestre", "type": "integer", "role": "primary_key"},
+        {"name": "annee", "type": "integer", "description": "Année (2020–2023)"},
+        {"name": "trimestre", "type": "integer", "description": "Numéro de trimestre (1–4)"},
+        {"name": "periode", "type": "varchar", "description": "Ex: 2020-T1"},
+        {"name": "date_debut", "type": "date", "description": "Premier jour du trimestre"},
+        {"name": "date_fin", "type": "date", "description": "Dernier jour du trimestre"}
+      ]
+    },
+    {
+      "name": "type_bien",
+      "type": "dimension",
+      "source": "public.type_bien",
+      "estimated_rows": 4,
+      "columns": [
+        {"name": "id_type_bien", "type": "integer", "role": "primary_key"},
+        {"name": "type_bien", "type": "varchar", "description": "Appartement / Maison / Local commercial / Dépendance"},
+        {"name": "categorie", "type": "varchar", "description": "Résidentiel / Commercial"}
+      ]
+    },
+    {
+      "name": "transactions",
+      "type": "fact",
+      "source": "public.transactions",
+      "estimated_rows": 254740,
+      "columns": [
+        {"name": "id_transaction", "type": "integer", "role": "primary_key"},
+        {"name": "id_quartier", "type": "integer", "role": "foreign_key", "references": "quartier.id_quartier"},
+        {"name": "id_trimestre", "type": "integer", "role": "foreign_key", "references": "trimestre.id_trimestre"},
+        {"name": "id_type_bien", "type": "integer", "role": "foreign_key", "references": "type_bien.id_type_bien"},
+        {"name": "date_vente", "type": "date", "description": "Date de la mutation"},
+        {"name": "prix", "type": "numeric", "unit": "€", "description": "Valeur foncière totale"},
+        {"name": "prix_m2", "type": "numeric", "unit": "€/m²", "description": "Prix au m² calculé = prix / surface_m2"},
+        {"name": "surface_m2", "type": "numeric", "unit": "m²", "description": "Surface réelle bâtie"},
+        {"name": "nb_pieces", "type": "integer", "description": "Nombre de pièces principales"},
+        {"name": "arrondissement", "type": "integer", "description": "Dénormalisation pour filtres rapides"}
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "rel_transactions_quartier",
+      "from_table": "transactions",
+      "from_column": "id_quartier",
+      "to_table": "quartier",
+      "to_column": "id_quartier",
+      "cardinality": "many-to-one",
+      "active": true,
+      "cross_filter_direction": "single"
+    },
+    {
+      "name": "rel_transactions_trimestre",
+      "from_table": "transactions",
+      "from_column": "id_trimestre",
+      "to_table": "trimestre",
+      "to_column": "id_trimestre",
+      "cardinality": "many-to-one",
+      "active": true,
+      "cross_filter_direction": "single"
+    },
+    {
+      "name": "rel_transactions_type_bien",
+      "from_table": "transactions",
+      "from_column": "id_type_bien",
+      "to_table": "type_bien",
+      "to_column": "id_type_bien",
+      "cardinality": "many-to-one",
+      "active": true,
+      "cross_filter_direction": "single"
+    },
+    {
+      "name": "rel_quartier_arrondissement",
+      "from_table": "quartier",
+      "from_column": "id_arrondissement",
+      "to_table": "arrondissement",
+      "to_column": "id_arrondissement",
+      "cardinality": "many-to-one",
+      "active": true,
+      "cross_filter_direction": "single"
+    }
+  ],
+  "measures": [
+    {"name": "Nb Transactions", "expression": "COUNTROWS(transactions)"},
+    {"name": "Prix m2 Moyen", "expression": "AVERAGE(transactions[prix_m2])"},
+    {"name": "Prix m2 Median", "expression": "MEDIAN(transactions[prix_m2])"},
+    {"name": "Volume Total M€", "expression": "DIVIDE(SUM(transactions[prix]), 1000000)"},
+    {"name": "Revenu Median Moyen", "expression": "AVERAGE(quartier[revenu_median])"},
+    {"name": "Taux Pauvrete Moyen", "expression": "AVERAGE(quartier[taux_pauvrete])"},
+    {"name": "Indice Accessibilite", "expression": "DIVIDE([Revenu Median Moyen], [Prix m2 Moyen])"},
+    {"name": "Correlation Revenu Prix", "expression": "0.5139"},
+    {"name": "Ecart Prix Paris %", "expression": "DIVIDE([Prix m2 Moyen] - CALCULATE([Prix m2 Moyen], ALL(quartier)), CALCULATE([Prix m2 Moyen], ALL(quartier))) * 100"},
+    {"name": "Part Marche Type Bien %", "expression": "DIVIDE(COUNTROWS(transactions), CALCULATE(COUNTROWS(transactions), ALL(type_bien)), 0) * 100"}
+  ],
+  "key_statistics": {
+    "prix_m2_moyen_paris": 9498,
+    "prix_m2_min_filtre": 1625,
+    "prix_m2_max_filtre": 17331,
+    "arrondissement_le_plus_cher": {"arrondissement": 6, "prix_m2_moyen": 13258},
+    "arrondissement_le_moins_cher": {"arrondissement": 18, "prix_m2_moyen": 7500},
+    "correlation_pearson_revenu_prix": 0.5139,
+    "periode": "2020-T1 à 2023-T4",
+    "nb_trimestres": 16,
+    "nb_arrondissements": 20,
+    "nb_quartiers": 80
+  }
+}

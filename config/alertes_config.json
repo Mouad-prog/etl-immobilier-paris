@@ -1,0 +1,25 @@
+{
+  "_commentaire": "Seuils d'alerte configurables pour le DAG etl_immobilier_paris. Modifier ces valeurs sans toucher au code DAG.",
+  "prix_m2": {
+    "min": 1625,
+    "max": 17331,
+    "description": "Plage IQR valid pour le prix au m² (€/m²)"
+  },
+  "variation_trimestrielle_pct": {
+    "seuil_alerte": 5.0,
+    "description": "Variation inter-trimestrielle max avant alerte (en %)"
+  },
+  "nb_transactions": {
+    "min_lignes_brutes": 20000,
+    "min_lignes_filtrees": 15000,
+    "description": "Nombre minimum de transactions attendues après filtre IQR"
+  },
+  "correlation_pearson": {
+    "seuil_warn": 0.3,
+    "description": "Si r < seuil_warn → alerte corrélation faible (anomalie de données)"
+  },
+  "connexion_postgres": {
+    "conn_id": "postgres_sid",
+    "description": "ID de la connexion Airflow (Admin → Connections dans l'UI)"
+  }
+}

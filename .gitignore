@@ -1,0 +1,46 @@
+# ===========================================
+# .gitignore — ETL Immobilier Paris
+# ===========================================
+
+# ----- Environnement Python -----
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ----- Données volumineuses -----
+data/
+exports/
+
+# ----- Docker volumes -----
+pgdata/
+pgadmin/
+logs/
+
+# ----- Fichiers personnels -----
+rapport/
+docs/
+ETAPES.md
+fichiers_des_étapes.md
+*.pdf
+*.png
+*.pbix
+config/*.md
+sql/*.md
+
+# ----- Scripts temporaires/debug -----
+fix_bugs.py
+verify_fix.py
+diag.py
+audit_sources.py
+_regen_evolution.py
+*_output.txt
+docker_status.txt
+
+# ----- Environnement -----
+.env
+
+# ----- IDE -----
+.vscode/
+.idea/
+*.swp
