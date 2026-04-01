@@ -84,12 +84,12 @@ etl-immobilier-paris/
 
 Les fichiers de données ne sont pas inclus dans ce repo. Téléchargez-les depuis les sources officielles :
 
-| Fichier | Source | Lien |
-|---------|--------|------|
-| `dvf_paris_2020_2023.csv` | DVF (data.gouv.fr) | [Télécharger](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres/) |
-| `filosofi_iris_paris_2017_2021.csv` | INSEE Filosofi | [Télécharger](https://www.insee.fr/fr/statistiques/6036907) |
-| `recensement_iris_paris_2014_2020.csv` | INSEE Recensement | [Télécharger](https://www.insee.fr/fr/statistiques/6544333) |
-| `quartiers_administratifs_paris.csv` | Open Data Paris | [Télécharger](https://opendata.paris.fr/explore/dataset/quartier_paris/) |
+| Fichier | Source |
+|---------|--------|
+| `dvf_paris_2020_2023.csv` | DVF (data.gouv.fr) |
+| `filosofi_iris_paris_2017_2021.csv` | INSEE Filosofi |
+| `recensement_iris_paris_2014_2020.csv` | INSEE Recensement |
+| `quartiers_administratifs_paris.csv` | Open Data Paris |
 
 Placez les fichiers dans `data/raw/` avant d'exécuter le pipeline.
 
